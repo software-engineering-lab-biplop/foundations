@@ -10,9 +10,10 @@ function displayWelcome(): void {
 
     console.log('1. Create an expense');
     console.log('2. View all expenses');
-    console.log('3. Delete an expense');
-    console.log('4. View total expenditure');
-    console.log('5. Exit');
+    console.log('3. Update an expense');
+    console.log('4. Delete an expense');
+    console.log('5. Calculate total expenditure');
+    console.log('6. Exit');
 
     console.log('================================');
 }
@@ -29,12 +30,17 @@ export async function displayChoice() : Promise<boolean> {
                await expenseControllers.ViewAllExpense()
                return false
             case '3':
-               await expenseControllers.DeleteExpenseById()
+               await expenseControllers.UpdateExpense()
                return false
             case '4':
-               await expenseControllers.ViewTotalExpenditure()
+               await expenseControllers.DeleteExpense()
                return false
             case '5':
+                await expenseControllers.ViewTotalExpenditure()
+                return false;
+            case '6':
+                console.log('\nThank you for using the app :)\nPress CTRL+C to terminate this shell');
+                closeCLI()
                 return false;
             default: 
                 console.log('Invalid Response. Please try again')
@@ -50,9 +56,6 @@ async function main(): Promise<void> {
         while(isRunning){
            isRunning = await displayChoice()
         }
-
-        
-        // TODO: Handle the user's choice here.
 
     } catch (error) {
         console.error('An unexpected error occurred:', error);
